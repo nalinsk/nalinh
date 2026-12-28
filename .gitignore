@@ -1,0 +1,16 @@
+# Private notes, never publish
+CLAUDE.local.md
+.claude/
+
+# Terraform state and local values
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Credentials and editor files
+.env
+.env.*
+*.pem
+.vscode/
