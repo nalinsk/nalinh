@@ -1,0 +1,27 @@
+function handler(event) {
+  var request = event.request;
+  var host = request.headers.host ? request.headers.host.value : '';
+
+  if (host !== '${apex_domain}') {
+    var query = [];
+    for (var key in request.querystring) {
+      var item = request.querystring[key];
+      var values = item.multiValue ? item.multiValue : [item];
+      for (var i = 0; i < values.length; i++) {
+        query.push(values[i].value === '' ? key : key + '=' + values[i].value);
+      }
+    }
+
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: {
+        location: {
+          value: 'https://${apex_domain}' + request.uri + (query.length ? '?' + query.join('&') : '')
+        }
+      }
+    };
+  }
+
+  return request;
+}
