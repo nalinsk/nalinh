@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nalin Hettiarachchi | Senior Cloud Solutions Architect</title>
+<meta name="description" content="Senior cloud solutions architect specializing in AWS, platform engineering, infrastructure as code and applied generative AI.">
+<link rel="canonical" href="https://nalinh.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nalinh.com/">
+<meta property="og:title" content="Nalin Hettiarachchi | Senior Cloud Solutions Architect">
+<meta property="og:description" content="AWS platforms, platform engineering, infrastructure as code and applied generative AI.">
+<meta property="og:image" content="https://nalinh.com/images/nalin-hettiarachchi.jpg">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f7f9fc; --ink: #14233a; --muted: #52627a; --line: #c5d0df;
+  --accent: #1c4fa3; --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1a2b; --ink: #e6edf7; --muted: #a3b2c7; --line: #31435e;
+    --accent: #8db8ff; --on-accent: #0f1a2b;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; padding-block: 1.25rem; }
+header strong { font-weight: 650; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+nav a { color: var(--ink); text-decoration: none; padding: .2rem 0; }
+nav a:hover { text-decoration: underline; }
+
+.hero { padding-block: clamp(3rem, 8vw, 6rem) 3.5rem; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.025em; line-height: 1.07; max-width: 17ch; font-weight: 650; }
+.intro { display: grid; grid-template-columns: 1fr 18rem; gap: 2rem 3.5rem; align-items: center; }
+.photo { display: block; width: 100%; height: auto; border-radius: 4px; }
+.intro p { max-width: 60ch; margin-top: 1.5rem; font-size: 1.1875rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 2rem; }
+.button { background: var(--accent); color: var(--on-accent); text-decoration: none; padding: .7rem 1.25rem; border-radius: 4px; font-weight: 600; }
+.button:hover { text-decoration: underline; }
+
+/* Laid out like the title block on an architecture drawing */
+.block { display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid var(--ink); margin-top: 3.5rem; }
+.block div { padding: .9rem 1rem; border-left: 1px solid var(--line); }
+.block div:first-child { border-left: 0; }
+dt { color: var(--muted); font-size: .875rem; }
+.block dd { font-weight: 600; line-height: 1.4; }
+
+section { border-top: 1px solid var(--line); padding-block: 3.5rem; }
+h2 { font-size: 1.75rem; letter-spacing: -.015em; margin-bottom: 2rem; font-weight: 650; }
+h3 { font-size: 1.1875rem; font-weight: 650; }
+.row { display: grid; grid-template-columns: 13rem 1fr; gap: .5rem 2.5rem; }
+.row + .row { margin-top: 2.75rem; }
+.side { color: var(--muted); font-size: .9688rem; }
+.result { color: var(--accent); font-weight: 650; font-size: 1.1875rem; line-height: 1.3; }
+.body { max-width: 65ch; }
+.body p, .body ul { margin-top: .6rem; }
+.body ul { padding-left: 1.15rem; }
+.body li + li { margin-top: .4rem; }
+figure { margin: 1.5rem 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+figcaption { margin-top: .5rem; font-size: .9375rem; }
+.design { max-width: none; }
+.design > p { max-width: 65ch; margin-top: .6rem; }
+.design + .design { margin-top: 4rem; }
+.lead { max-width: 65ch; margin: -1rem 0 2.5rem; }
+.tech { color: var(--muted); font-size: .9688rem; }
+.skills .row + .row { margin-top: 1rem; }
+.skills dt { color: var(--ink); font-weight: 650; font-size: 1rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--muted); font-size: .9375rem; }
+
+@media (max-width: 56rem) {
+  .intro { grid-template-columns: 1fr; }
+  .photo { order: -1; width: 9rem; }
+}
+@media (max-width: 44rem) {
+  .block { grid-template-columns: 1fr 1fr; }
+  .block div:nth-child(odd) { border-left: 0; }
+  .block div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { nav, .actions { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <strong>Nalin Hettiarachchi</strong>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#cloud-designs">Designs</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero">
+    <div class="intro">
+    <div>
+    <h1>I design AWS platforms that run faster and cost less.</h1>
+    <p>I'm a senior cloud solutions architect with 26 years in cloud, platform and infrastructure engineering, most recently in healthcare. I modernize legacy applications, automate their infrastructure and put generative AI to practical use.</p>
+    <div class="actions">
+      <a class="button" href="mailto:nalinsk2001@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/nalinh">LinkedIn profile</a>
+    </div>
+    </div>
+    <img class="photo" src="images/nalin-hettiarachchi.jpg" width="640" height="640" alt="Nalin Hettiarachchi">
+    </div>
+    <dl class="block">
+      <div><dt>Looking for</dt><dd>Senior cloud architect or principal platform engineer</dd></div>
+      <div><dt>Certified</dt><dd>AWS Solutions Architect – Professional</dd></div>
+      <div><dt>Focus</dt><dd>AWS, Kubernetes, infrastructure as code</dd></div>
+      <div><dt>Based in</dt><dd>Massachusetts, available now</dd></div>
+    </dl>
+  </div>
+
+  <section id="work">
+    <h2>Selected work</h2>
+
+    <article class="row">
+      <p class="result">About 50% faster downloads, 40% lower cost</p>
+      <div class="body">
+        <h3>Secure delivery of large reports</h3>
+        <p><strong>Problem.</strong> Reports of more than one million rows were slow to download, and the platform needed stronger access control, higher availability and lower running costs.</p>
+        <p><strong>Design.</strong> I moved storage to S3 with cost-optimized storage classes and cross-region replication. Users sign in through single sign-on, Lambda retrieves a report only after authorization, and CloudFront delivers it. Layered network and storage policies limit access.</p>
+        <p><strong>Result.</strong> Downloads became about 50% faster and storage and infrastructure costs fell by about 40%. Managed services removed the application server bottleneck.</p>
+        <p class="tech">S3, CloudFront, Lambda, VPC endpoints, single sign-on</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="result">About 30% lower compute cost</p>
+      <div class="body">
+        <h3>Event-driven file ingestion</h3>
+        <p><strong>Problem.</strong> Linux and mainframe systems distributed files through separate, partly manual processes. New files were slow to index, so people struggled to find them.</p>
+        <p><strong>Design.</strong> I gave every source one secure SFTP entry point over private connectivity. EventBridge and Step Functions run the processing, which extracts metadata and stores it in DynamoDB for fast search.</p>
+        <p><strong>Result.</strong> Files are indexed automatically and easier to find, there are no servers to manage, and compute costs fell by about 30%.</p>
+        <p class="tech">Transfer Family, EventBridge, Step Functions, DynamoDB, S3, VPC endpoints</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="result">35+ applications in one view, two weeks early</p>
+      <div class="body">
+        <h3>Operations dashboard for container workloads</h3>
+        <p><strong>Problem.</strong> Checking the health of more than 35 containerized applications meant moving between several tools, which slowed troubleshooting and decisions.</p>
+        <p><strong>Design.</strong> I designed a React dashboard, delivered through CloudFront, that collects application health, processing statistics, user activity and pod performance through APIs. I agreed the key measures with engineering, operations and business teams.</p>
+        <p><strong>Result.</strong> Engineers and managers got a near real-time view in one place, delivered two weeks ahead of schedule.</p>
+        <p class="tech">React, CloudFront, REST APIs, OpenShift</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="result">Reports by plain-language request</p>
+      <div class="body">
+        <h3>Deployment platform for an AI chatbot</h3>
+        <p><strong>Problem.</strong> People relied on fixed templates and support teams to find or create the reports they needed.</p>
+        <p><strong>My part.</strong> I designed how the chatbot is deployed and released: Python container images, OpenShift deployment, and CI/CD pipelines that build, validate and promote each release through development, QA and production. I also worked on a proof of concept that generates responses with Amazon Bedrock.</p>
+        <p><strong>Result.</strong> People can request reports and ask about them in plain language, and the release process can be reused for later AI projects.</p>
+        <p class="tech">Python, Docker, OpenShift, CI/CD, Amazon Bedrock</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="cloud-designs">
+    <h2>Cloud architecture designs</h2>
+
+    <article class="design">
+      <h3>Container web application with CI/CD</h3>
+      <p>A web app and API run as containers on ECS Fargate behind a load balancer, in two Availability Zones. Each tier scales from 2 to 6 tasks with demand, and the database has a standby in the second zone. A push to main builds the images, and Terraform applies the change after manual approval.</p>
+      <p><strong>Key decision.</strong> The design uses one NAT gateway instead of one in each zone to save cost. In return, outbound internet traffic from both zones depends on the zone that hosts it.</p>
+      <figure><a href="images/container-web-application.svg"><img src="images/container-web-application.svg" width="1430" height="870" loading="lazy" alt="Containerized web application on AWS. Users reach CloudFront, which sends requests to an Application Load Balancer. The load balancer spreads traffic over web and API containers on ECS Fargate in two Availability Zones, with auto scaling from 2 to 6 tasks per tier. The API uses a PostgreSQL database with a standby in the second zone. CloudWatch, SNS, Secrets Manager and AWS Backup support the application. A GitLab pipeline validates, builds, plans and, after manual approval, applies changes with Terraform; container images are stored in Amazon ECR."></a><figcaption><a href="images/container-web-application.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+
+    <article class="design">
+      <h3>Event-driven file intake, scanning and search</h3>
+      <p>A reference design, separate from the work projects above, for accepting files that can't be trusted yet. Each upload raises an event that starts a scan. Clean files move to storage and become searchable; rejected files are quarantined and raise an alert.</p>
+      <p><strong>Key decision.</strong> Browsers upload and download directly with short-lived S3 links, so large files never pass through the API. In return, a new file is not available until its scan finishes.</p>
+      <figure><a href="images/event-driven-file-processing.svg"><img src="images/event-driven-file-processing.svg" width="1430" height="800" loading="lazy" alt="Event-driven file processing on AWS. A user signs in to a web app and uploads a file straight to an S3 intake bucket with a presigned link. The upload raises an EventBridge event that starts a Step Functions workflow, which runs a scan Lambda. Rejected files go to a quarantine bucket and raise an alert; clean files go to a storage bucket, which Macie scans for personal data. File metadata goes to DynamoDB, and a stream keeps an OpenSearch index up to date for search. Users download clean files with a presigned link."></a><figcaption><a href="images/event-driven-file-processing.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+  </section>
+
+  <section id="designs">
+    <h2>AI architecture designs</h2>
+    <p class="lead">My own reference designs for generative AI on AWS. They were not built for an employer or client.</p>
+
+    <article class="design">
+      <h3>Chatbot that answers from its own documents</h3>
+      <p>A learning site chatbot that answers from course material and cites its sources. Chat only reads the search index; a scheduled job is the only thing that writes to it.</p>
+      <p><strong>Key decision.</strong> A sync every hour embeds only new and changed files. The cost is that a new document can take about an hour to appear in answers.</p>
+      <figure><a href="images/rag-chatbot.svg"><img src="images/rag-chatbot.svg" width="1450" height="956" loading="lazy" alt="Chat path from browser through CloudFront, API Gateway and Lambda to a Bedrock knowledge base, with a separate scheduled path that updates the index."></a><figcaption><a href="images/rag-chatbot.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+
+    <article class="design">
+      <h3>Chatbot with personal data masking</h3>
+      <p>The same chatbot, with personal data masked at three points: in the question, in the retrieved text and in the answer.</p>
+      <p><strong>Key decision.</strong> Retrieval and generation become two separate calls, so the text can be checked before the model sees it. That adds three Amazon Comprehend calls to every question.</p>
+      <figure><a href="images/rag-pii-masking.svg"><img src="images/rag-pii-masking.svg" width="1450" height="838" loading="lazy" alt="A chat Lambda masks the prompt, retrieves text, masks it, generates an answer and masks the answer, using Amazon Comprehend."></a><figcaption><a href="images/rag-pii-masking.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+
+    <article class="design">
+      <h3>Chatbot with checks against made-up answers</h3>
+      <p>Every answer is scored against its source text and blocked if it is not supported. A weekly evaluation measures correctness, completeness and faithfulness on a fixed set of questions.</p>
+      <p><strong>Key decision.</strong> The live check and the evaluation do different jobs. One stops a single bad answer; the other shows whether the whole system is improving.</p>
+      <figure><a href="images/rag-grounding-evaluation.svg"><img src="images/rag-grounding-evaluation.svg" width="1450" height="1000" loading="lazy" alt="A Bedrock knowledge base retrieves, generates and runs a grounding check on each answer, while a weekly evaluation job scores a test set."></a><figcaption><a href="images/rag-grounding-evaluation.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+
+    <article class="design">
+      <h3>Product search by photo</h3>
+      <p>A shopper uploads a photo and gets similar products. The photo and the catalog images are turned into vectors by the same model, so the closest vectors are the most similar products.</p>
+      <p><strong>Key decision.</strong> Search and indexing must share one model and vector length, because changing either means processing the whole catalog again.</p>
+      <figure><a href="images/visual-search.svg"><img src="images/visual-search.svg" width="1450" height="713" loading="lazy" alt="A search Lambda encodes a photo, creates a vector with Titan, finds similar vectors in OpenSearch Serverless and loads products from DynamoDB."></a><figcaption><a href="images/visual-search.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+
+    <article class="design">
+      <h3>Assistant for company documents and policies</h3>
+      <p>An internal assistant that answers employee questions from current documents, behind company single sign-on.</p>
+      <p><strong>Key decision.</strong> Retrieval instead of fine-tuning. A changed policy reaches answers within about 15 minutes plus processing time, a withdrawn one stops being quoted, and every answer can cite its source.</p>
+      <figure><a href="images/employee-knowledge-assistant.svg"><img src="images/employee-knowledge-assistant.svg" width="1450" height="956" loading="lazy" alt="Employees sign in with Cognito and ask questions through API Gateway and Lambda to a Bedrock knowledge base, which is refreshed every 15 minutes."></a><figcaption><a href="images/employee-knowledge-assistant.svg">Open the diagram full size</a></figcaption></figure>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="row">
+      <p class="side">Apr 2022 – Nov 2026<br>Massachusetts</p>
+      <div class="body">
+        <h3>Software Engineering Senior Advisor, Cigna / Evernorth</h3>
+        <ul>
+          <li>Automated AWS provisioning with Terraform and CloudFormation across networking, IAM, storage, serverless and monitoring.</li>
+          <li>Set OpenShift and Amazon EKS platform standards for Helm deployments, autoscaling, observability and CI/CD.</li>
+          <li>Established hardened Spring Boot base images and sped up vulnerability fixes with Checkmarx One and AI-assisted remediation.</li>
+          <li>Used Cursor, Claude, MCP and GitHub Spec Kit to accelerate a Java 17-to-21 modernization.</li>
+          <li>Led architecture reviews across application, cloud, security and networking teams, added policy-as-code controls with Conftest, and supported FedRAMP and audit readiness.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="side">Oct 2012 – Mar 2022<br>Purchase, NY</p>
+      <div class="body">
+        <h3>Senior Application Administrator / Cloud Engineer, Atos</h3>
+        <ul>
+          <li>Delivered middleware and cloud engineering for six enterprise clients, supporting up to four environments at once.</li>
+          <li>As Cloud Engineer from 2019, implemented Kubernetes on Amazon EKS and built reusable automation with CloudFormation, Ansible and Terraform.</li>
+          <li>Led middleware for a city government client for five years, including PCI security requirements and 24/7 on-call support.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="side">May 2011 – Oct 2012<br>White Plains, NY</p>
+      <div class="body">
+        <h3>Software Architect, Westchester County, New York</h3>
+        <p>Managed more than 90 web applications on clustered WebSphere, covering capacity planning, MQ integration and disaster recovery readiness.</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="side">Apr 2000 – Feb 2011<br>Westborough, MA</p>
+      <div class="body">
+        <h3>Senior Consultant / Systems Administrator, Virtusa</h3>
+        <p>Supported global infrastructure, access management, backups and disaster recovery testing, and delivered 60% of the IT compliance evidence for SOX audits.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div class="row"><dt>Cloud</dt><dd>AWS (S3, CloudFront, Lambda, Transfer Family, Step Functions, EventBridge, DynamoDB, EC2, VPC, IAM, CloudWatch, ELB, RDS, ECS, Fargate, KMS, WAF), GCP, Azure</dd></div>
+      <div class="row"><dt>Platforms</dt><dd>Kubernetes, OpenShift, EKS, ECS, Docker, Helm, Argo CD</dd></div>
+      <div class="row"><dt>Automation</dt><dd>Terraform, CloudFormation, Ansible, Jenkins, GitHub Actions, GitLab</dd></div>
+      <div class="row"><dt>AI tools</dt><dd>Amazon Bedrock, Claude, Cursor, MCP, GitHub Spec Kit</dd></div>
+      <div class="row"><dt>Security and observability</dt><dd>Checkmarx One, Dynatrace, Splunk, Prometheus, Datadog</dd></div>
+      <div class="row"><dt>Development</dt><dd>Python, Java, REST APIs, SQL, PostgreSQL, MQ, WebSphere, WebLogic, JBoss</dd></div>
+    </dl>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications and education</h2>
+    <div class="row">
+      <h3>AWS</h3>
+      <div class="body">
+        <p style="margin-top:0">Certified Solutions Architect – Professional</p>
+        <p>Certified Solutions Architect – Associate</p>
+        <p>Certified Generative AI Developer – Professional (in progress)</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3>AI and data</h3>
+      <div class="body">
+        <p style="margin-top:0">MIT Artificial Intelligence: Implications for Business Strategy</p>
+        <p>DeepLearning.AI Deep Learning Specialization</p>
+        <p>IBM Python for Data Science, AI &amp; Development</p>
+        <p>IBM Statistics for Data Science with Python</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3>Education</h3>
+      <div class="body"><p style="margin-top:0">B.S., Computer Science, University of Colombo, Sri Lanka</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="body">Email is the best way to reach me about a role, or to ask for my full resume: <a href="mailto:nalinsk2001@gmail.com">nalinsk2001@gmail.com</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Nalin Hettiarachchi</div></footer>
+</body>
+</html>
