@@ -21,7 +21,7 @@ the history shows how the hosting was put together.
 
 - [x] Repository scaffold
 - [ ] Site content in `site/`
-- [ ] Terraform: remote state
+- [x] Terraform: remote state
 - [ ] Terraform: bucket, certificate, distribution and DNS
 - [ ] Terraform: deploy role for GitHub Actions
 - [ ] GitHub Actions: deploy workflow
@@ -30,5 +30,6 @@ the history shows how the hosting was put together.
 ## Layout
 
 ```
-site/     the website, uploaded as-is
+site/              the website, uploaded as-is
+infra/bootstrap/   Terraform for the state bucket (private, versioned, encrypted, TLS only)
 ```
