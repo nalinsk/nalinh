@@ -31,6 +31,11 @@ data "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
 }
 
+locals {
+  github_repository_path = "${var.github_owner}/${var.github_repository}"
+  github_subject         = "repo:${var.github_owner}@${var.github_owner_id}/${var.github_repository}@${var.github_repository_id}:ref:refs/heads/${var.github_branch}"
+}
+
 data "aws_iam_policy_document" "trust" {
   statement {
     sid     = "GitHubActionsOnMainBranch"
@@ -50,17 +55,22 @@ data "aws_iam_policy_document" "trust" {
 
     # An exact match on the subject, with no wildcard: pull requests, forks,
     # tags and other branches all present a different subject and are refused.
+    #
+    # GitHub puts the numeric account and repository IDs in the subject next
+    # to the names. Names can be reused: if this account or repository were
+    # renamed or deleted, someone else could register the old name. The IDs
+    # cannot, so a look-alike repository would still be refused.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"]
+      values   = [local.github_subject]
     }
   }
 }
 
 resource "aws_iam_role" "deploy" {
   name                 = var.role_name
-  description          = "Assumed by GitHub Actions in ${var.github_repository} to deploy the site"
+  description          = "Assumed by GitHub Actions in ${local.github_repository_path} to deploy the site"
   assume_role_policy   = data.aws_iam_policy_document.trust.json
   max_session_duration = 3600
 }

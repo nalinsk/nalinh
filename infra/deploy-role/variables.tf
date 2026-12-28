@@ -1,7 +1,25 @@
-variable "github_repository" {
-  description = "Repository allowed to assume the deploy role, as owner/name."
+variable "github_owner" {
+  description = "GitHub account that owns the repository allowed to assume the deploy role."
   type        = string
-  default     = "nalinsk/nalinh"
+  default     = "nalinsk"
+}
+
+variable "github_owner_id" {
+  description = "Numeric ID of the GitHub account. It stays the same if the account is renamed."
+  type        = string
+  default     = "47478838"
+}
+
+variable "github_repository" {
+  description = "Name of the repository allowed to assume the deploy role."
+  type        = string
+  default     = "nalinh"
+}
+
+variable "github_repository_id" {
+  description = "Numeric ID of the repository. A repository recreated under the same name gets a new ID."
+  type        = string
+  default     = "1515801981"
 }
 
 variable "github_branch" {
