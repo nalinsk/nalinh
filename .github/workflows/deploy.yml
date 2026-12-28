@@ -1,0 +1,84 @@
+name: Deploy site
+
+# Publishes site/ to the S3 origin bucket and refreshes CloudFront.
+#
+# There are no AWS access keys in this repository. Each run asks GitHub for a
+# short-lived OpenID Connect token and exchanges it for temporary credentials
+# on a role that trusts only this repository's main branch. See infra/deploy-role.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+# id-token lets the job request the OIDC token. Nothing else is writable.
+permissions:
+  id-token: write
+  contents: read
+
+# Never run two deploys at once, and let a running deploy finish.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  SITE_BUCKET: nalinh-com-site
+  DISTRIBUTION_ID: EI8ZFLZJDBC49
+  SITE_URL: https://nalinh.com/
+
+jobs:
+  deploy:
+    name: Upload and invalidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      # Third-party actions are pinned to a commit, so a moved tag cannot
+      # change what runs with access to the deploy role.
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Sign in to AWS with OpenID Connect
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: deploy-${{ github.run_id }}
+
+      # Images are not fingerprinted, so they are cached for a day.
+      - name: Upload assets
+        run: |
+          aws s3 sync site/ "s3://${SITE_BUCKET}" \
+            --delete \
+            --exclude "*.html" \
+            --cache-control "public, max-age=86400"
+
+      # Browsers revalidate HTML on every visit, so an update shows at once.
+      - name: Upload HTML
+        run: |
+          aws s3 sync site/ "s3://${SITE_BUCKET}" \
+            --delete \
+            --exclude "*" \
+            --include "*.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public, max-age=0, must-revalidate"
+
+      - name: Invalidate CloudFront
+        run: |
+          invalidation_id="$(aws cloudfront create-invalidation \
+            --distribution-id "${DISTRIBUTION_ID}" \
+            --paths "/*" \
+            --query "Invalidation.Id" \
+            --output text)"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "${DISTRIBUTION_ID}" \
+            --id "${invalidation_id}"
+
+      - name: Check the live site
+        run: curl --fail --silent --show-error --output /dev/null --retry 3 --retry-delay 5 "${SITE_URL}"

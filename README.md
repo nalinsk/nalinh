@@ -24,13 +24,14 @@ the history shows how the hosting was put together.
 - [x] Terraform: remote state
 - [x] Terraform: bucket, certificate, distribution and DNS
 - [x] Terraform: deploy role for GitHub Actions
-- [ ] GitHub Actions: deploy workflow
+- [x] GitHub Actions: deploy workflow
 - [ ] Architecture write-up and diagram
 
 ## Layout
 
 ```
 site/              the website, uploaded as-is
+.github/workflows/ GitHub Actions workflow that uploads site/ and invalidates CloudFront
 infra/bootstrap/   Terraform for the state bucket (private, versioned, encrypted, TLS only)
 infra/site/        Terraform for the site bucket, certificate, CloudFront distribution and DNS records
 infra/deploy-role/ Terraform for the IAM role that GitHub Actions assumes through OpenID Connect
